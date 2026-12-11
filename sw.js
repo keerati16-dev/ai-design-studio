@@ -1,5 +1,5 @@
-const CACHE='ads-v14-1';
-const FILES=['./index.html','./app.js','./manifest.webmanifest','./references.js','./references.json','./icon-192.png','./icon-512.png'];
+const CACHE='ads-v141-1';
+const FILES=['./index.html','./app.js','./i18n.js','./manifest.webmanifest','./references.js','./references.json','./icon-192.png','./icon-512.png'];
 const SHELL=new Set(FILES.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>/^ads-v\d+-\d+$/.test(k)&&k!==CACHE).map(k=>caches.delete(k))))));
